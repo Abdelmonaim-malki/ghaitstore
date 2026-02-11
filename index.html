@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ghait.accessory — Accessoires Élégants</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-gem"></i>
+                <h1>ghait.accessory</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#catalogue" class="active">Collection</a></li>
+                    <li><a href="#panier">Panier <span id="cart-count">0</span></a></li>
+                    
+                </ul>
+            </nav>
+            <div class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2>Accessoires d'Exception</h2>
+            <p>Élégance • Raffinement • Style</p>
+        </div>
+    </section>
+
+    <!-- Catalogue Section -->
+    <section id="catalogue" class="catalogue">
+        <div class="container">
+            <div class="catalogue-header">
+                <h2>Notre Collection</h2>
+                <div class="filters">
+                    <button class="filter-btn active" data-filter="all">Tous</button>
+                    <button class="filter-btn" data-filter="homme">Homme</button>
+                    <button class="filter-btn" data-filter="femme">Femme</button>
+                </div>
+            </div>
+            <div class="products-grid" id="products-container">
+                <!-- Produits chargés depuis Firebase -->
+                <div class="loader"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Modal -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content product-modal-content">
+            <span class="close">&times;</span>
+            <div class="product-modal-main">
+                <div class="product-gallery">
+                    <div class="gallery-main" id="gallery-main">
+                        <img src="" alt="" id="main-image">
+                    </div>
+                    <div class="gallery-thumbnails" id="gallery-thumbnails"></div>
+                </div>
+                <div class="product-details">
+                    <h2 id="modal-product-name"></h2>
+                    <span class="product-type" id="modal-product-type"></span>
+                    <p id="modal-product-description"></p>
+                    <p class="product-price" id="modal-product-price"></p>
+                    <button class="btn-add btn-large" id="modal-add-to-cart">
+                        <i class="fas fa-cart-plus"></i> Ajouter au panier
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Panier Section -->
+    <section id="panier" class="cart-section">
+        <div class="container">
+            <h2>Votre Panier</h2>
+            <div id="cart-items">
+                <p id="cart-empty">Votre panier est vide.</p>
+                <div id="cart-list"></div>
+            </div>
+            <div id="cart-total">Total: <span>0.00</span> MAD</div>
+            <button id="checkout-btn" class="btn-primary" disabled>Commander sur WhatsApp</button>
+        </div>
+    </section>
+
+    <!-- Checkout Modal -->
+    <div id="checkout-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Finaliser Votre Commande</h2>
+            <form id="order-form">
+                <div class="form-group">
+                    <label>Nom complet *</label>
+                    <input type="text" id="fullname" required>
+                </div>
+                <div class="form-group">
+                    <label>Téléphone *</label>
+                    <input type="tel" id="phone" required placeholder="06XXXXXXXX">
+                </div>
+                <div class="form-group">
+                    <label>Ville *</label>
+                    <input type="text" id="city" required>
+                </div>
+                <div class="form-group">
+                    <label>Adresse complète *</label>
+                    <textarea id="address" rows="3" required></textarea>
+                </div>
+                <button type="submit" class="btn-primary">Envoyer sur WhatsApp</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ghait.accessory</h3>
+                    <p>Accessoires de qualité supérieure pour hommes et femmes.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p><i class="fas fa-phone"></i> +212 634-375-349</p>
+                    <p><i class="fab fa-whatsapp"></i> +212 634-375-349</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Livraison</h3>
+                    <p>Livraison dans tout le Maroc via Amana, Aramex...</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 ghait.accessory. Tous droits réservés.</p>
+            </div>
+            <span id="admin-secret" title="Admin">🔑</span>
+
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

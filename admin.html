@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - HorizonTime</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+       /* ========== RESET & VARIABLES ========== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary-color: #0f3d2e;
+  --secondary-color: #14532d;
+  --accent-color: #c9a24d;
+  --light-color: #f4f6f5;
+  --white: #ffffff;
+  --text-dark: #0f172a;
+  --text-light: #6b7280;
+  --border-color: #e5e7eb;
+  --success-color: #16a34a;
+  --danger-color: #dc2626;
+  --transition: all 0.3s ease;
+}
+
+/* ========== BODY ========== */
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--light-color);
+  padding: 20px;
+  color: var(--text-dark);
+}
+
+/* ========== CONTAINER ========== */
+.admin-container {
+  max-width: 1200px;
+  margin: auto;
+  background: var(--white);
+  border-radius: 14px;
+  padding: 28px;
+  box-shadow: 0 6px 25px rgba(0,0,0,0.08);
+}
+
+/* ========== HEADER ========== */
+.admin-header {
+  text-align: center;
+  padding-bottom: 20px;
+  margin-bottom: 25px;
+  border-bottom: 2px solid var(--accent-color);
+}
+
+.admin-header h1 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--primary-color);
+}
+
+.admin-header h1 i {
+  color: var(--accent-color);
+  margin-right: 6px;
+}
+
+.admin-header p {
+  margin-top: 6px;
+  font-size: 0.95rem;
+  color: var(--text-light);
+}
+
+#back-to-site {
+  margin-top: 14px;
+  background: transparent;
+  border: 1px solid var(--accent-color);
+  color: var(--accent-color);
+  padding: 7px 18px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: var(--transition);
+}
+
+#back-to-site:hover {
+  background: var(--accent-color);
+  color: var(--primary-color);
+}
+
+/* ========== TABS ========== */
+.admin-tabs {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 25px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 12px;
+}
+
+.tab-btn {
+  background: none;
+  border: none;
+  padding: 10px 22px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--text-dark);
+  border-bottom: 2px solid transparent;
+  transition: var(--transition);
+}
+
+.tab-btn.active,
+.tab-btn:hover {
+  color: var(--accent-color);
+  border-bottom-color: var(--accent-color);
+}
+
+/* ========== TAB CONTENT ========== */
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+/* ========== FORMS ========== */
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  transition: var(--transition);
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 3px rgba(201,162,77,0.2);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+/* ========== BUTTONS ========== */
+.btn-submit {
+  width: 100%;
+  padding: 12px;
+  font-size: 1rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  background: linear-gradient(135deg, #c9a24d, #b8963d);
+  color: #0f3d2e;
+  transition: var(--transition);
+}
+
+.btn-submit:hover {
+  background: linear-gradient(135deg, #d4af37, #c9a24d);
+  transform: translateY(-2px);
+}
+
+/* ========== IMAGE UPLOAD ========== */
+.image-upload-container {
+  border: 2px dashed var(--border-color);
+  border-radius: 12px;
+  padding: 28px;
+  text-align: center;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.image-upload-container:hover {
+  border-color: var(--accent-color);
+  background-color: rgba(201,162,77,0.08);
+}
+
+.image-upload-container i {
+  font-size: 2.2rem;
+  color: var(--accent-color);
+}
+
+.image-upload-container p {
+  margin-top: 8px;
+  font-size: 0.85rem;
+  color: var(--text-light);
+}
+
+.image-upload-input {
+  display: none;
+}
+
+.image-preview {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.image-preview-item {
+  width: 90px;
+  height: 90px;
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid var(--border-color);
+}
+
+.image-preview-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.remove-image {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: none;
+  background: var(--danger-color);
+  color: white;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+/* ========== PRODUCTS LIST ========== */
+.products-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 22px;
+}
+
+.product-item {
+  background: var(--white);
+  border-radius: 12px;
+  padding: 18px;
+  border: 1px solid var(--border-color);
+  transition: var(--transition);
+}
+
+.product-item:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-color);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+.product-item img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+.product-item h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.product-item p {
+  font-size: 0.85rem;
+  color: var(--text-light);
+}
+
+.product-type {
+  display: inline-block;
+  padding: 4px 12px;
+  background: var(--primary-color);
+  color: white;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  margin-bottom: 8px;
+}
+
+.product-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.btn-edit,
+.btn-delete {
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  color: white;
+}
+
+.btn-edit {
+  background-color: var(--success-color);
+}
+
+.btn-delete {
+  background-color: var(--danger-color);
+}
+
+/* ========== MODAL ========== */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 2000;
+}
+
+.modal-content {
+  background: var(--white);
+  margin: 5% auto;
+  padding: 28px;
+  border-radius: 14px;
+  width: 90%;
+  max-width: 650px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.close {
+  position: absolute;
+  right: 18px;
+  top: 12px;
+  font-size: 26px;
+  cursor: pointer;
+  color: var(--text-light);
+}
+/* ===== LIMIT DESCRIPTION TO 2 LINES ===== */
+.product-info p.description {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+
+  line-height: 1.4;
+  height: calc(1.4em * 2); /* 👈 هادي هي الزبدة */
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.product-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.product-info .btn-add {
+  margin-top: auto;
+}
+
+
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+  body {
+    padding: 12px;
+  }
+
+  .admin-container {
+    padding: 20px;
+  }
+
+  .admin-header h1 {
+    font-size: 1.4rem;
+  }
+
+  .admin-tabs {
+    flex-direction: column;
+  }
+
+  .tab-btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .products-list {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-header h1 {
+    font-size: 1.25rem;
+  }
+
+  .admin-header p {
+    font-size: 0.85rem;
+  }
+
+  .btn-submit {
+    font-size: 0.9rem;
+  }
+
+  .product-item img {
+    height: 120px;
+  }
+  .product-info p.description {
+    font-size: 0.78rem;
+    line-height: 1.4;
+  }
+}
+
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <div class="admin-header">
+            <h1><i class="fas fa-cog"></i> Admin Panel</h1>
+            <p>Gérez votre catalogue de montres</p>
+
+            <button id="back-to-site">⬅️ Retour au site</button>
+        </div>
+
+
+        <div class="admin-tabs">
+            <button class="tab-btn active" data-tab="add">Ajouter Produit</button>
+            <button class="tab-btn" data-tab="manage">Gérer Produits</button>
+        </div>
+
+        <!-- Tab: Ajouter Produit -->
+        <div id="add" class="tab-content active">
+            <h2 style="color: var(--primary-color); margin-bottom: 20px; font-weight: 600;">Ajouter une Nouvelle Montre</h2>
+            <form id="add-product-form">
+                <div class="form-group">
+                    <label>Nom de la montre *</label>
+                    <input type="text" id="product-name" required>
+                </div>
+                <div class="form-group">
+                    <label>Description *</label>
+                    <textarea id="product-description" required rows="4"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Prix (MAD) *</label>
+                    <input type="number" id="product-price" required min="0">
+                </div>
+                <div class="form-group">
+                    <label>Type *</label>
+                    <select id="product-type" required>
+                        <option value="">Sélectionner...</option>
+                        <option value="homme">Homme</option>
+                        <option value="femme">Femme</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Images de la montre * (minimum 2)</label>
+                    <div class="image-upload-container" id="image-upload">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Cliquez pour sélectionner des images ou glissez-déposez</p>
+                        <input type="file" id="product-images" class="image-upload-input" 
+                               accept="image/*" multiple required>
+                    </div>
+                    <div class="image-preview" id="image-preview"></div>
+                </div>
+                <button type="submit" class="btn-submit">Ajouter la Montre</button>
+            </form>
+        </div>
+
+        <!-- Tab: Gérer Produits -->
+        <div id="manage" class="tab-content">
+            <h2 style="color: var(--primary-color); margin-bottom: 20px; font-weight: 600;">Toutes les Montres</h2>
+            <div class="products-list" id="admin-products-list">
+                <!-- Produits chargés par JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Product Modal -->
+    <div id="edit-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="close-edit-modal">&times;</span>
+            <h2 style="color: var(--primary-color); margin-bottom: 20px; font-weight: 600;">Modifier la Montre</h2>
+            <form id="edit-product-form">
+                <input type="hidden" id="edit-product-id">
+                <div class="form-group">
+                    <label>Nom de la montre *</label>
+                    <input type="text" id="edit-product-name" required>
+                </div>
+                <div class="form-group">
+                    <label>Description *</label>
+                    <textarea id="edit-product-description" required rows="4"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Prix (MAD) *</label>
+                    <input type="number" id="edit-product-price" required min="0">
+                </div>
+                <div class="form-group">
+                    <label>Type *</label>
+                    <select id="edit-product-type" required>
+                        <option value="homme">Homme</option>
+                        <option value="femme">Femme</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Nouvelles Images (optionnel - minimum 2)</label>
+                    <div class="image-upload-container" id="edit-image-upload">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Cliquez pour ajouter de nouvelles images</p>
+                        <input type="file" id="edit-product-images" class="image-upload-input" 
+                               accept="image/*" multiple>
+                    </div>
+                    <div class="image-preview" id="edit-image-preview"></div>
+                </div>
+                <button type="submit" class="btn-submit">Modifier la Montre</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
